@@ -1,0 +1,1 @@
+console.log('Hotel del Centro - Sitio cargado');

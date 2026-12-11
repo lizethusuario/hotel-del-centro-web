@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Hotel del Centro - Huayacocotla, Veracruz{% endblock %}
+{% block content %}
+
+<!-- ============================================== -->
+<!-- HERO con foto de la recepción del hotel -->
+<!-- ============================================== -->
+<style>
+    .hero-principal {
+        background: linear-gradient(rgba(26,26,46,0.65), rgba(26,26,46,0.75)), 
+                    url('{{ url_for("static", filename="fotos_habitaciones/generales/recepcion.jpg") }}');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 550px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        padding: 60px 20px;
+    }
+</style>
+
+<section class="hero-principal">
+    <div style="max-width: 900px;">
+        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 48px; margin-bottom: 15px; text-shadow: 0 3px 15px rgba(0,0,0,0.5); line-height: 1.2;">
+            Bienvenido al Hotel del Centro
+        </h1>
+        <p style="font-size: 18px; margin-bottom: 30px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); opacity: 0.95;">
+            Tu mejor opción de hospedaje en Huayacocotla, Veracruz
+        </p>
+        <a href="/reservar" style="background: #8B5A2B; color: white; padding: 16px 32px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-block; font-size: 16px; box-shadow: 0 6px 20px rgba(139, 90, 43, 0.4);">
+            <i class="fas fa-calendar-check"></i> Reservar ahora
+        </a>
+    </div>
+</section>
+
+<!-- ============================================== -->
+<!-- SECCIÓN: Habitaciones disponibles -->
+<!-- ============================================== -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 70px 20px; text-align: center;">
+    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; margin-bottom: 15px; color: #1A1A2E;">
+        Habitaciones disponibles
+    </h2>
+    <p style="color: #7A8194; margin-bottom: 40px; font-size: 15px;">
+        Tenemos <strong style="color: #4CAF50;">{{ disponibles }}</strong> habitaciones libres ahora mismo
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px;">
+        {% for h in destacadas %}
+        <div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: left; transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.08)'">
+            
+            <!-- FOTO -->
+            <div style="height: 200px; position: relative; overflow: hidden; background: linear-gradient(135deg, #E0F7FA, #B2EBF2);">
+                {% if h.foto %}
+                <img src="{{ url_for('static', filename=h.foto) }}" 
+                     alt="Habitación {{ h.numero }}" 
+                     style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;"
+                     onmouseover="this.style.transform='scale(1.08)'"
+                     onmouseout="this.style.transform='scale(1)'">
+                {% else %}
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-bed" style="font-size: 50px; color: #00BCD4; opacity: 0.4;"></i>
+                </div>
+                {% endif %}
+                
+                <div style="position: absolute; top: 12px; left: 12px; background: rgba(0, 188, 212, 0.95); color: white; padding: 6px 14px; border-radius: 8px; font-weight: 700; font-size: 14px; backdrop-filter: blur(5px);">
+                    #{{ h.numero }}
+                </div>
+            </div>
+            
+            <!-- INFO -->
+            <div style="padding: 20px;">
+                <div style="font-size: 16px; font-weight: 600; margin-bottom: 10px; color: #1A1A2E;">
+                    {{ h.tipo }}
+                </div>
+                <div style="color: #7A8194; font-size: 13px; margin-bottom: 15px;">
+                    <i class="fas fa-user"></i> {{ h.capacidad }} personas · 
+                    <i class="fas fa-building"></i> {{ h.edificio }} · Piso {{ h.piso }}
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid #eee;">
+                    <div>
+                        <span style="font-size: 22px; font-weight: 700; color: #00BCD4;">S/ {{ "%.0f"|format(h.precio) }}</span>
+                        <span style="font-size: 11px; color: #7A8194; display: block;">por noche</span>
+                    </div>
+                    <a href="/reservar?hab={{ h.numero }}" style="background: #00BCD4; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; transition: background 0.2s;" onmouseover="this.style.background='#0097A7'" onmouseout="this.style.background='#00BCD4'">
+                        Reservar
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Botón para ver todas -->
+    <div style="margin-top: 40px;">
+        <a href="/habitaciones" style="display: inline-block; padding: 14px 30px; background: transparent; color: #8B5A2B; border: 2px solid #8B5A2B; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; transition: all 0.2s;" onmouseover="this.style.background='#8B5A2B'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='#8B5A2B'">
+            <i class="fas fa-door-open"></i> Ver todas las habitaciones
+        </a>
+    </div>
+</section>
+
+<!-- ============================================== -->
+<!-- SECCIÓN: Servicios destacados -->
+<!-- ============================================== -->
+<section style="background: #FAF5EE; padding: 60px 20px; margin-top: 30px;">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 28px; margin-bottom: 15px; color: #1A1A2E;">
+            ¿Por qué elegirnos?
+        </h2>
+        <p style="color: #7A8194; margin-bottom: 40px; font-size: 15px;">
+            Comodidad y servicio de calidad en el corazón de Huayacocotla
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px;">
+            <div style="background: white; padding: 30px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <i class="fas fa-wifi" style="font-size: 40px; color: #00BCD4; margin-bottom: 15px;"></i>
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; margin-bottom: 8px; color: #1A1A2E;">WiFi Gratis</h3>
+                <p style="color: #7A8194; font-size: 13px;">Internet de alta velocidad en todas las áreas</p>
+            </div>
+            
+            <div style="background: white; padding: 30px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <i class="fas fa-car" style="font-size: 40px; color: #00BCD4; margin-bottom: 15px;"></i>
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; margin-bottom: 8px; color: #1A1A2E;">Estacionamiento</h3>
+                <p style="color: #7A8194; font-size: 13px;">Espacio seguro para tu vehículo</p>
+            </div>
+            
+            <div style="background: white; padding: 30px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <i class="fas fa-clock" style="font-size: 40px; color: #00BCD4; margin-bottom: 15px;"></i>
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; margin-bottom: 8px; color: #1A1A2E;">Abierto 24h</h3>
+                <p style="color: #7A8194; font-size: 13px;">Recepción disponible todo el día</p>
+            </div>
+            
+            <div style="background: white; padding: 30px 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <i class="fas fa-map-marker-alt" style="font-size: 40px; color: #00BCD4; margin-bottom: 15px;"></i>
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; margin-bottom: 8px; color: #1A1A2E;">Ubicación Céntrica</h3>
+                <p style="color: #7A8194; font-size: 13px;">A pasos del centro de Huayacocotla</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================== -->
+<!-- SECCIÓN: CTA final -->
+<!-- ============================================== -->
+<section style="background: linear-gradient(135deg, #25D366, #128C7E); padding: 60px 20px; text-align: center; color: white;">
+    <div style="max-width: 700px; margin: 0 auto;">
+        <i class="fab fa-whatsapp" style="font-size: 60px; margin-bottom: 20px; opacity: 0.95;"></i>
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 28px; margin-bottom: 15px;">
+            ¿Listo para reservar?
+        </h2>
+        <p style="font-size: 16px; margin-bottom: 25px; opacity: 0.95;">
+            Escríbenos por WhatsApp y te atendemos al instante
+        </p>
+        <a href="https://wa.me/525659909542?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20el%20Hotel%20del%20Centro" 
+           target="_blank"
+           style="background: white; color: #128C7E; padding: 16px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block; box-shadow: 0 6px 20px rgba(0,0,0,0.2);">
+            <i class="fab fa-whatsapp"></i> +52 56 5990 9542
+        </a>
+    </div>
+</section>
+
+{% endblock %}

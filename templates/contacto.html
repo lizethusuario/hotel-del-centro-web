@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}Contacto - Hotel del Centro{% endblock %}
+{% block content %}
+
+<section style="background: linear-gradient(rgba(37, 211, 102, 0.9), rgba(18, 140, 126, 0.9)); padding: 60px 20px; text-align: center; color: white;">
+    <h1 style="font-family: 'Montserrat', sans-serif; font-size: 42px; margin-bottom: 10px;">Contáctanos</h1>
+    <p style="font-size: 16px; opacity: 0.95;">Estamos disponibles 24 horas · Reserva por WhatsApp</p>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 50px 20px;">
+
+    <!-- ============================================== -->
+    <!-- BANNER PRINCIPAL: WHATSAPP (máxima prioridad) -->
+    <!-- ============================================== -->
+    <div style="background: linear-gradient(135deg, #25D366, #128C7E); border-radius: 20px; padding: 40px 30px; margin-bottom: 40px; text-align: center; color: white; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -30px; right: -30px; font-size: 200px; opacity: 0.08;">💬</div>
+        
+        <div style="position: relative; z-index: 2;">
+            <div style="width: 90px; height: 90px; background: rgba(255,255,255,0.2); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,0.4);">
+                <i class="fab fa-whatsapp" style="font-size: 50px; color: white;"></i>
+            </div>
+            
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; margin-bottom: 10px; font-weight: 700;">
+                Reserva por WhatsApp
+            </h2>
+            
+            <p style="font-size: 16px; margin-bottom: 8px; opacity: 0.95;">
+                Canal principal para reservaciones y consultas
+            </p>
+            
+            <p style="font-size: 14px; margin-bottom: 25px; opacity: 0.85;">
+                Respuesta inmediata · Atención personalizada
+            </p>
+
+            <a href="https://wa.me/525659909542?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20el%20Hotel%20del%20Centro" 
+               target="_blank"
+               style="background: white; color: #128C7E; padding: 16px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 17px; display: inline-block; box-shadow: 0 6px 20px rgba(0,0,0,0.2); transition: transform 0.2s;">
+                <i class="fab fa-whatsapp" style="font-size: 22px; vertical-align: middle;"></i> 
+                Abrir WhatsApp ahora
+            </a>
+            
+            <p style="margin-top: 20px; font-size: 20px; font-weight: 700; letter-spacing: 1px;">
+                +52 56 5990 9542
+            </p>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- AVISO: Formulario como alternativa -->
+    <!-- ============================================== -->
+    <div style="background: #F5EFE6; border-left: 5px solid #8B5A2B; border-radius: 12px; padding: 20px 25px; margin-bottom: 40px; display: flex; align-items: center; gap: 15px;">
+        <i class="fas fa-info-circle" style="font-size: 28px; color: #8B5A2B;"></i>
+        <div>
+            <div style="font-weight: 700; font-size: 15px; color: #5D4037; margin-bottom: 4px;">¿Prefieres el formulario en línea?</div>
+            <div style="font-size: 13px; color: #6D4C41;">
+                También puedes usar nuestro <a href="/reservar" style="color: #8B5A2B; font-weight: 700; text-decoration: underline;">formulario de reserva</a>. Al finalizar, te redirigiremos a WhatsApp para confirmar.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TARJETAS DE CONTACTO (WhatsApp primero) -->
+    <!-- ============================================== -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 50px;">
+
+        <!-- WHATSAPP (Prioridad 1) -->
+        <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.15); text-align: center; border: 2px solid #25D366;">
+            <div style="width: 70px; height: 70px; background: #E8F5E9; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                <i class="fab fa-whatsapp" style="font-size: 34px; color: #25D366;"></i>
+            </div>
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 18px; margin-bottom: 10px; color: #128C7E;">WhatsApp</h3>
+            <p style="color: #7A8194; font-size: 14px; line-height: 1.7;">
+                <a href="https://wa.me/525659909542" target="_blank" style="color: #25D366; text-decoration: none; font-weight: 700; font-size: 15px;">+52 56 5990 9542</a><br>
+                <span style="font-size: 11px; color: #128C7E; font-weight: 600;">✓ Canal principal de reservas</span>
+            </p>
+        </div>
+
+        <!-- TELÉFONO (Prioridad 2) -->
+        <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center;">
+            <div style="width: 70px; height: 70px; background: #F5EFE6; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-phone" style="font-size: 30px; color: #8B5A2B;"></i>
+            </div>
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 18px; margin-bottom: 10px;">Teléfono</h3>
+            <p style="color: #7A8194; font-size: 14px; line-height: 1.7;">
+                <a href="tel:+527747580024" style="color: #8B5A2B; text-decoration: none; font-weight: 600;">774 758 0024</a><br>
+                <span style="font-size: 12px;">Disponible 24 horas</span>
+            </p>
+        </div>
+
+        <!-- EMAIL (Prioridad 3 - casos importantes) -->
+        <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; opacity: 0.9;">
+            <div style="width: 70px; height: 70px; background: #F4F6F8; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-envelope" style="font-size: 30px; color: #7A8194;"></i>
+            </div>
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 18px; margin-bottom: 10px; color: #7A8194;">Email</h3>
+            <p style="color: #7A8194; font-size: 14px; line-height: 1.7;">
+                <a href="mailto:hotel_del_centro@hotmail.com" style="color: #7A8194; text-decoration: none; font-weight: 600; word-break: break-all; font-size: 12px;">hotel_del_centro@hotmail.com</a><br>
+                <span style="font-size: 11px; color: #999; font-style: italic;"> Casos Prioritarios</span>
+            </p>
+        </div>
+
+        <!-- UBICACIÓN -->
+        <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center;">
+            <div style="width: 70px; height: 70px; background: #F5EFE6; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-map-marker-alt" style="font-size: 30px; color: #8B5A2B;"></i>
+            </div>
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 18px; margin-bottom: 10px;">Ubicación</h3>
+            <p style="color: #7A8194; font-size: 14px; line-height: 1.7;">
+                Calle Morelos #8<br>
+                Colonia Centro<br>
+                Huayacocotla, Veracruz
+            </p>
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- MAPA -->
+    <!-- ============================================== -->
+    <div style="margin-top: 50px; background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 22px; margin-bottom: 15px; text-align: center;">¿Cómo llegar?</h2>
+        <p style="text-align: center; color: #7A8194; margin-bottom: 20px;">Calle Morelos #8, Colonia Centro, Huayacocotla, Veracruz</p>
+        <div style="width: 100%; height: 400px; border-radius: 12px; overflow: hidden;">
+            <iframe
+                width="100%"
+                height="400"
+                style="border:0; border-radius: 12px;"
+                loading="lazy"
+                allowfullscreen
+                src="https://www.google.com/maps?q=Calle+Morelos+8+Huayacocotla+Veracruz&output=embed">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- FORMULARIO DE CONTACTO (redirige a WhatsApp) -->
+    <!-- ============================================== -->
+    <div style="margin-top: 50px; background: white; border-radius: 15px; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 24px; margin-bottom: 10px; text-align: center;">¿Tienes alguna pregunta?</h2>
+        <p style="text-align: center; color: #7A8194; margin-bottom: 30px;">Envíanos un mensaje y te responderemos lo antes posible</p>
+
+        <form id="form-contacto" style="max-width: 600px; margin: 0 auto;">
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="c_nombre" placeholder="Tu nombre" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="c_asunto" placeholder="Asunto" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <textarea id="c_mensaje" placeholder="Tu mensaje" rows="5" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px; resize: vertical;"></textarea>
+            </div>
+            <button type="button" onclick="enviarPorWhatsApp()" style="width: 100%; padding: 14px; background: #25D366; color: white; border: none; border-radius: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer;">
+                <i class="fab fa-whatsapp"></i> ENVIAR POR WHATSAPP
+            </button>
+            <p style="text-align: center; color: #7A8194; font-size: 12px; margin-top: 12px;">
+                Se abrirá WhatsApp con tu mensaje listo para enviar
+            </p>
+        </form>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- INFO ADICIONAL -->
+    <!-- ============================================== -->
+    <div style="margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div style="background: #F4F6F8; border-radius: 12px; padding: 25px;">
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; margin-bottom: 10px; color: #1A1A2E;">🕐 Horario</h3>
+            <p style="color: #7A8194; font-size: 14px;">Recepción abierta 24 horas</p>
+        </div>
+        <div style="background: #E8F5E9; border-radius: 12px; padding: 25px; border: 1px solid #25D366;">
+            <h3 style="font-family: 'Montserrat', sans-serif; font-size: 16px; margin-bottom: 10px; color: #128C7E;">📱 Reservaciones</h3>
+            <p style="color: #128C7E; font-size: 14px; font-weight: 600;">Por WhatsApp o formulario web</p>
+        </div>
+    </div>
+
+</section>
+
+<script>
+function enviarPorWhatsApp() {
+    const nombre = document.getElementById('c_nombre').value.trim();
+    const asunto = document.getElementById('c_asunto').value.trim();
+    const mensaje = document.getElementById('c_mensaje').value.trim();
+    
+    if (!nombre || !asunto || !mensaje) {
+        alert('Por favor completa todos los campos');
+        return;
+    }
+    
+    const texto = `Hola, soy *${nombre}*.\n\n📌 *Asunto:* ${asunto}\n\n💬 *Mensaje:*\n${mensaje}`;
+    const url = `https://wa.me/525659909542?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank');
+}
+</script>
+
+{% endblock %}

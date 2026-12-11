@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Reservar - Hotel del Centro{% endblock %}
+{% block content %}
+
+<section style="background: linear-gradient(rgba(139, 90, 43, 0.9), rgba(109, 69, 32, 0.9)); padding: 60px 20px; text-align: center; color: white;">
+    <h1 style="font-family: 'Montserrat', sans-serif; font-size: 42px; margin-bottom: 10px;">Reserva tu Habitación</h1>
+    <p style="font-size: 16px; opacity: 0.95;">Completa el formulario y nos pondremos en contacto</p>
+</section>
+
+<section style="max-width: 800px; margin: 0 auto; padding: 50px 20px;">
+    
+    <form action="/guardar-reserva" method="POST" style="background: white; border-radius: 15px; padding: 35px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+        
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 22px; margin-bottom: 25px; color: #1A1A2E;">Datos del Huésped</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Nombre completo *</label>
+                <input type="text" name="nombre" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Documento / DNI *</label>
+                <input type="text" name="documento" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Email *</label>
+                <input type="email" name="email" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Teléfono *</label>
+                <input type="tel" name="telefono" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+        </div>
+        
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 22px; margin-bottom: 25px; color: #1A1A2E;">Datos de la Reserva</h2>
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Habitación deseada *</label>
+            <select name="habitacion" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+                <option value="">Selecciona una habitación</option>
+                {% for h in habitaciones %}
+                <option value="{{ h.numero }}" {% if preseleccionada == h.numero %}selected{% endif %}>
+                    #{{ h.numero }} — {{ h.tipo }} — S/ {{ "%.0f"|format(h.precio) }}/noche ({{ h.edificio }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Fecha de entrada *</label>
+                <input type="date" name="fecha_entrada" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Fecha de salida *</label>
+                <input type="date" name="fecha_salida" required style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Número de personas</label>
+                <input type="number" name="num_personas" value="1" min="1" max="10" style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Hora de llegada</label>
+                <select name="hora_llegada" style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px;">
+                    <option value="12:00">12:00</option>
+                    <option value="14:00" selected>14:00</option>
+                    <option value="16:00">16:00</option>
+                    <option value="18:00">18:00</option>
+                    <option value="20:00">20:00</option>
+                </select>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #1A1A2E;">Comentarios adicionales</label>
+            <textarea name="comentarios" rows="3" placeholder="Ej: Llegaré tarde, necesito cuna, etc." style="width: 100%; padding: 12px; border: 1.5px solid #E0E0E0; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 14px; resize: vertical;"></textarea>
+        </div>
+        
+        <button type="submit" style="width: 100%; padding: 15px; background: #8B5A2B; color: white; border: none; border-radius: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.3s;">
+            <i class="fas fa-calendar-check"></i> ENVIAR SOLICITUD DE RESERVA
+        </button>
+        
+        <p style="text-align: center; margin-top: 15px; font-size: 12px; color: #7A8194;">* Campos obligatorios. Le confirmaremos por email en menos de 24 horas.</p>
+        
+    </form>
+    
+</section>
+
+{% endblock %}
