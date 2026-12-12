@@ -38,7 +38,7 @@ try:
         serverSelectionTimeoutMS=5000,
         connect=False
     )
-    client.server_info()  
+    #client.server_info()  
     db = client.HotelDelCentro
     print("[OK] Conectado a MongoDB")
 except Exception as e:
